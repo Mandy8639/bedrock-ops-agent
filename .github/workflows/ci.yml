@@ -15,5 +15,23 @@ jobs:
         run: pip install -r requirements.txt
       - name: Run test suite
         run: python -m pytest tests/ -q
-      - name: Run frozen eval (gate)
+      - name: Run frozen eval, local backend (gate)
         run: python -m eval.run_eval
+      - name: Verify golden hashes (frozen set + local golden output)
+        run: |
+          python - <<'EOF'
+          import sys
+          sys.path.insert(0, '.')
+          from eval.golden import verify_cases_hash, verify_local_results_hash
+          print('cases.json   :', verify_cases_hash())
+          print('results.json :', verify_local_results_hash())
+          EOF
+      # NOT RUN IN CI — the live Amazon Bedrock eval (eval/run_eval_bedrock.py).
+      # Excluded deliberately: it needs real AWS credentials with Bedrock
+      # model access plus a provisioned Knowledge Base + Guardrail, and this
+      # repo's CI holds no AWS secrets by design (credentials never live in
+      # CI here). The live eval runs from an environment that has
+      # credentials, via scripts/provision_bedrock.py, and its result is
+      # committed as eval/results_bedrock.json. The offline wiring tests
+      # (tests/test_bedrock_wiring.py, stubbed boto3 clients) DO run above
+      # as part of the test suite.

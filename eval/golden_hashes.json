@@ -1,0 +1,14 @@
+{
+  "description": "Golden hashes locking the frozen eval set and the local backend golden output. Verified by both eval runners and by CI (R40 gate). Update only with an eval version bump and a README note.",
+  "eval_version": 1,
+  "files": {
+    "eval/cases.json": {
+      "sha256": "1b66f0a62c13819a47311c8d806694b7db1dce26c127e67ea92d77f92762e6f3",
+      "note": "The frozen 38-case set. Identical for the local and live Bedrock backends."
+    },
+    "eval/results.json": {
+      "sha256": "ee4631bb2289c417b9a9156a3736d922bce6a0f77633bfc5402e63b4489d486f",
+      "note": "Local backend golden output: 38/38. Regenerated deterministically by python -m eval.run_eval."
+    }
+  }
+}

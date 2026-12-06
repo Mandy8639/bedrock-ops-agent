@@ -2,3 +2,6 @@
 __pycache__/
 .pytest_cache/
 *.pyc
+# Live Bedrock provisioning state + exported corpus: resource IDs and
+# account-specific artefacts stay out of git.
+bedrock/

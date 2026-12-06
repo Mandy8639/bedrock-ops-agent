@@ -1,0 +1,10 @@
+{
+  "backend": "amazon-bedrock",
+  "status": "not_run",
+  "reason": "AWS credential resolution failed (ProxyConnectionError: Failed to connect to proxy URL: \"http://***:***@hatch-egress-proxy:3128\"). No usable credentials are available in this environment; provide credentials with Bedrock model access through the Secure Vault flow.",
+  "cases_sha256": "1b66f0a62c13819a47311c8d806694b7db1dce26c127e67ea92d77f92762e6f3",
+  "total": 0,
+  "passed": 0,
+  "by_category": {},
+  "cases": []
+}

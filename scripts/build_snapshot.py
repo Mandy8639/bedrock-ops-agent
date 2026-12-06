@@ -44,6 +44,20 @@ def main() -> None:
         r = agent.ask(q)
         sessions.append({"question": q, **r})
 
+    # Live Bedrock backend status: the committed results file is the
+    # record. status "ran" carries the measured score; "not_run" carries
+    # the precise blocker. The demo shows whichever is true — a wired but
+    # unrun backend is displayed as exactly that.
+    bedrock_results_path = ROOT / "eval" / "results_bedrock.json"
+    if bedrock_results_path.exists():
+        bedrock_results = json.loads(bedrock_results_path.read_text())
+    else:
+        bedrock_results = {
+            "backend": "amazon-bedrock", "status": "not_run",
+            "reason": "eval/results_bedrock.json has not been generated yet.",
+        }
+    bedrock_config = json.loads((ROOT / "config" / "bedrock_config.json").read_text())
+
     snapshot = {
         "generated_by": "scripts/build_snapshot.py (real runs of the agent code)",
         "kb_status": kb.status(),
@@ -51,6 +65,7 @@ def main() -> None:
         "guardrail_config": {k: v for k, v in agent.guardrail.config.items()},
         "agent_config": agent.config,
         "eval": eval_results,
+        "bedrock": {"config": bedrock_config, "results": bedrock_results},
         "sessions": sessions,
     }
     out = ROOT / "docs" / "snapshot.json"

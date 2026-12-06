@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>bedrock-ops-agent — Bedrock-style grounded agent with guardrails (local emulation)</title>
+<title>bedrock-ops-agent — Bedrock-shaped agent system: local backend + live Bedrock path</title>
 <style>
   :root { --bg:#0f1419; --panel:#1a222c; --line:#2b3947; --text:#e6edf3; --muted:#9fb0c0; --accent:#f59e0b; --ok:#34d399; --bad:#f87171; }
   * { box-sizing: border-box; }
@@ -34,13 +34,15 @@
 </head>
 <body>
 <header>
-  <h1>bedrock-ops-agent <span class="tag">· Bedrock semantics, run locally</span></h1>
-  <p class="sub">A production-style agent system that mirrors <b>Amazon Bedrock</b> building blocks with no AWS account:
+  <h1>bedrock-ops-agent <span class="tag">· one system, two backends</span></h1>
+  <p class="sub">A production-style agent system shaped exactly like an <b>Amazon Bedrock</b> build:
   a <b>Knowledge Base</b> (declared data source, sync/ingestion job, chunking, hybrid retrieval + reranking),
   a versioned <b>Guardrail</b> (denied topics, content filters, PII, prompt-attack filter, contextual grounding check),
   and an <b>Agent</b> (instruction, action groups, KB + guardrail associations pinned to published versions) —
   served by an async FastAPI API and an MCP server. The corpus is synthetic network-operations runbooks, labelled as such.
-  This page renders a frozen snapshot captured from real runs of the code (the live system needs the local server).</p>
+  The same system runs on <b>two backends</b>: a deterministic <b>local backend</b> (no AWS, $0 — everything below is a
+  frozen snapshot of its real runs) and a <b>live Amazon Bedrock backend</b> (real Knowledge Base, Guardrail and
+  Converse foundation model) whose status is shown in its own panel, exactly as measured.</p>
 </header>
 <main>
   <section class="card full">
@@ -65,12 +67,23 @@
     <div id="gr"></div>
   </section>
   <section class="card full">
+    <h2>Live Amazon Bedrock backend</h2>
+    <div id="bedrock"></div>
+    <p class="note">The Bedrock backend runs the <i>same</i> frozen 38 cases through a real Bedrock Knowledge Base
+    (Titan Embeddings), the same guardrail policy deployed as a real Bedrock Guardrail, and a Converse foundation
+    model. Its status below is read from the committed <code>eval/results_bedrock.json</code> — if it says
+    <b>not run</b>, the backend is wired and provisionable but has not been executed against AWS yet, and no live
+    score exists. Wired is not verified.</p>
+  </section>
+  <section class="card full">
     <h2>Honest scope</h2>
-    <p class="note">Local emulation, not an AWS integration: embeddings are deterministic TF-IDF vectors (stand-in for a
-    Bedrock embedding model), the vector store is in memory, and the “foundation model” is a deterministic extractive
-    composer that answers only with cited runbook sentences — so every number on this page reproduces exactly.
-    Corpus documents are synthetic. The point is the platform semantics: config-driven KB + Guardrails + Agent
-    composition, the same shape a Bedrock build takes, testable offline at $0.</p>
+    <p class="note"><b>Local backend:</b> an emulation of Bedrock semantics — embeddings are deterministic TF-IDF
+    vectors (stand-in for a Bedrock embedding model), the vector store is in memory, and the “foundation model” is
+    a deterministic extractive composer that answers only with cited runbook sentences, so every number in the
+    local panels reproduces exactly. <b>Live backend:</b> real AWS resources (Knowledge Base + Guardrails +
+    Converse), provisioned by <code>scripts/provision_bedrock.py</code>; its eval result is whatever the live run
+    measured, reported next to the local 38/38, never merged into it. Corpus documents are synthetic on both
+    backends.</p>
   </section>
 </main>
 <script>
@@ -114,6 +127,28 @@ fetch('./snapshot.json').then(r => r.json()).then(snap => {
     tr.innerHTML = '<td>' + k + '</td><td>' + v + '</td>';
     et.appendChild(tr);
   });
+
+  const br = snap.bedrock.results;
+  const bcfg = snap.bedrock.config;
+  let bhtml = '<table>';
+  bhtml += '<tr><td>Status</td><td>' + (br.status === 'ran'
+    ? '<span class="verdict ok">RAN on live AWS</span>'
+    : '<span class="verdict bad">NOT RUN — wired, not verified</span>') + '</td></tr>';
+  if (br.status === 'ran') {
+    bhtml += '<tr><td>Live frozen eval</td><td>' + br.passed + '/' + br.total +
+      ' (model ' + br.model + ', ' + br.region + ')</td></tr>';
+    Object.entries(br.by_category || {}).forEach(([k, v]) => {
+      bhtml += '<tr><td>' + k + '</td><td>' + v + '</td></tr>';
+    });
+  } else {
+    bhtml += '<tr><td>Blocker</td><td>' + (br.reason || 'not recorded') + '</td></tr>';
+  }
+  bhtml += '<tr><td>Foundation model (configured)</td><td>' + bcfg.agent.foundation_model_id + '</td></tr>';
+  bhtml += '<tr><td>Embedding model</td><td>' + bcfg.knowledge_base.embedding_model_id + '</td></tr>';
+  bhtml += '<tr><td>Region</td><td>' + bcfg.aws_region + '</td></tr>';
+  bhtml += '<tr><td>To run it</td><td>Provide AWS credentials with Bedrock model access, then ' +
+    '<code>python scripts/provision_bedrock.py</code></td></tr></table>';
+  document.getElementById('bedrock').innerHTML = bhtml;
 
   const kb = snap.kb_status;
   document.getElementById('kb').innerHTML =
