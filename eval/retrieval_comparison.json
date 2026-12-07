@@ -1,0 +1,57 @@
+{
+  "artefact": "eval/retrieval_comparison.json",
+  "generated_by": "scripts/compare_retrieval.py",
+  "hit_definition": "a top-k chunk from the expected document whose text contains the case's first must_contain string",
+  "note": "Local backends only: the KB hybrid and the OpenSearch-shaped stand-in. No OpenSearch cluster and no AWS service was contacted.",
+  "pipelines": [
+    {
+      "answered": 22,
+      "backend": "kb_existing",
+      "citation_correct": 22,
+      "frozen_38_passed": 38,
+      "frozen_38_total": 38,
+      "mean_groundedness": 1.0,
+      "questions": 22
+    },
+    {
+      "answered": 22,
+      "backend": "opensearch_shaped",
+      "citation_correct": 22,
+      "frozen_38_passed": 38,
+      "frozen_38_total": 38,
+      "mean_groundedness": 1.0,
+      "questions": 22
+    }
+  ],
+  "questions": "the eval/cases.json cases with a cite_doc expectation (22)",
+  "retrieval": {
+    "kb_existing_hybrid": {
+      "hit_at_1": 0.9091,
+      "hit_at_1_count": "20/22",
+      "hit_at_5": 1.0,
+      "hit_at_5_count": "22/22",
+      "questions": 22
+    },
+    "opensearch_bm25_only": {
+      "hit_at_1": 0.8636,
+      "hit_at_1_count": "19/22",
+      "hit_at_5": 1.0,
+      "hit_at_5_count": "22/22",
+      "questions": 22
+    },
+    "opensearch_hybrid": {
+      "hit_at_1": 0.9091,
+      "hit_at_1_count": "20/22",
+      "hit_at_5": 1.0,
+      "hit_at_5_count": "22/22",
+      "questions": 22
+    },
+    "opensearch_knn_only": {
+      "hit_at_1": 0.9091,
+      "hit_at_1_count": "20/22",
+      "hit_at_5": 1.0,
+      "hit_at_5_count": "22/22",
+      "questions": 22
+    }
+  }
+}

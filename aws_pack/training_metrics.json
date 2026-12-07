@@ -1,0 +1,56 @@
+{
+  "artefact": "aws_pack/training_metrics.json",
+  "dataset": {
+    "chunks": 40,
+    "note": "Pseudo-queries are generated from the corpus itself; the metrics measure this local pipeline only and say nothing about real user queries.",
+    "queries_total": 80,
+    "query_generation": "per chunk: document title + section heading, and the chunk's most distinctive sentence (highest mean BM25 idf); the source chunk is the relevance label",
+    "split_rule": "sha256(chunk_id) bucket < 0.70 -> train, else validation",
+    "train_queries": 56,
+    "validation_queries": 24
+  },
+  "execution": "local run following aws_pack/sagemaker_training_job.json \u2014 NOT a SageMaker run",
+  "features": [
+    "bm25_norm",
+    "knn_cosine",
+    "section_overlap",
+    "title_overlap",
+    "exact_phrase",
+    "chunk_length"
+  ],
+  "generated_by": "scripts/run_training_local.py (app/reranker_training.py)",
+  "honest_label": "Trained and evaluated locally in-process. Not trained on SageMaker, not deployed to an endpoint, and the corpus is synthetic. The SageMaker-shaped spec declares the job; this artefact records what the local run measured.",
+  "hyperparameters": {
+    "epochs": 300,
+    "l2": 0.0001,
+    "learning_rate": 0.5,
+    "seed": 42
+  },
+  "spec": {
+    "endpoint_config_name": "bedrock-ops-reranker-local-endpoint-config",
+    "path": "aws_pack/sagemaker_training_job.json",
+    "sha256": "4a50da70609c8da7219659e088bc93aadb9668fad82e7f4b1a80f3a823c6672a",
+    "training_job_name": "bedrock-ops-reranker-local-001"
+  },
+  "validation": {
+    "hybrid_rrf_baseline": {
+      "hit_at_1": 0.6667,
+      "mrr": 0.76,
+      "queries": 24
+    },
+    "reranker": {
+      "hit_at_1": 0.7917,
+      "mrr": 0.8889,
+      "queries": 24
+    }
+  },
+  "weights": {
+    "bias": -3.883892,
+    "bm25_norm": 1.282422,
+    "chunk_length": -0.417864,
+    "exact_phrase": 1.477233,
+    "knn_cosine": 1.341829,
+    "section_overlap": 0.683934,
+    "title_overlap": 1.046866
+  }
+}

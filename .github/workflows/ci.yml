@@ -26,6 +26,27 @@ jobs:
           print('cases.json   :', verify_cases_hash())
           print('results.json :', verify_local_results_hash())
           EOF
+      - name: Run frozen eval, AWS Pack suite (gate)
+        run: python -m eval.run_eval_aws_pack
+      - name: Verify AWS Pack golden hashes (frozen set + golden output)
+        run: |
+          python - <<'EOF'
+          import sys
+          sys.path.insert(0, '.')
+          from eval.golden_aws_pack import verify_aws_pack_cases_hash, verify_aws_pack_results_hash
+          print('cases_aws_pack.json   :', verify_aws_pack_cases_hash())
+          print('results_aws_pack.json :', verify_aws_pack_results_hash())
+          EOF
+      - name: Regenerate retrieval comparison + training metrics (deterministic artefacts)
+        run: |
+          python scripts/compare_retrieval.py
+          python scripts/run_training_local.py
+          git diff --exit-code -- eval/retrieval_comparison.json aws_pack/training_metrics.json
+      # NOT RUN IN CI — anything that needs AWS. The AWS Pack's OpenSearch /
+      # Lambda / SageMaker components are LOCAL implementations in those
+      # services' shapes (in-process, no SDK calls), so they DO run above
+      # as part of the test suite and the eval_aws_pack gate. What does not
+      # run is the live Amazon Bedrock eval — see the note below.
       # NOT RUN IN CI — the live Amazon Bedrock eval (eval/run_eval_bedrock.py).
       # Excluded deliberately: it needs real AWS credentials with Bedrock
       # model access plus a provisioned Knowledge Base + Guardrail, and this

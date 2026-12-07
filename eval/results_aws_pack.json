@@ -1,0 +1,201 @@
+{
+  "suite": "eval_aws_pack",
+  "version": 1,
+  "total": 31,
+  "passed": 31,
+  "by_category": {
+    "grounded_pipeline_opensearch": "6/6",
+    "handler_contract": "10/10",
+    "hybrid_retrieval": "7/7",
+    "opensearch_api": "4/4",
+    "training_artefact": "4/4"
+  },
+  "cases": [
+    {
+      "id": "r01",
+      "category": "hybrid_retrieval",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "r02",
+      "category": "hybrid_retrieval",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "r03",
+      "category": "hybrid_retrieval",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "r04",
+      "category": "hybrid_retrieval",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "r05",
+      "category": "hybrid_retrieval",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "r06",
+      "category": "hybrid_retrieval",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "r07",
+      "category": "hybrid_retrieval",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "a01",
+      "category": "opensearch_api",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "a02",
+      "category": "opensearch_api",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "a03",
+      "category": "opensearch_api",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "a04",
+      "category": "opensearch_api",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "c01",
+      "category": "handler_contract",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "c02",
+      "category": "handler_contract",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "c03",
+      "category": "handler_contract",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "c04",
+      "category": "handler_contract",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "c05",
+      "category": "handler_contract",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "c06",
+      "category": "handler_contract",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "c07",
+      "category": "handler_contract",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "c08",
+      "category": "handler_contract",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "c09",
+      "category": "handler_contract",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "c10",
+      "category": "handler_contract",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "t01",
+      "category": "training_artefact",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "t02",
+      "category": "training_artefact",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "t03",
+      "category": "training_artefact",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "t04",
+      "category": "training_artefact",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "p01",
+      "category": "grounded_pipeline_opensearch",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "p02",
+      "category": "grounded_pipeline_opensearch",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "p03",
+      "category": "grounded_pipeline_opensearch",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "p04",
+      "category": "grounded_pipeline_opensearch",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "p05",
+      "category": "grounded_pipeline_opensearch",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "p06",
+      "category": "grounded_pipeline_opensearch",
+      "passed": true,
+      "failures": []
+    }
+  ]
+}

@@ -42,7 +42,9 @@
   served by an async FastAPI API and an MCP server. The corpus is synthetic network-operations runbooks, labelled as such.
   The same system runs on <b>two backends</b>: a deterministic <b>local backend</b> (no AWS, $0 — everything below is a
   frozen snapshot of its real runs) and a <b>live Amazon Bedrock backend</b> (real Knowledge Base, Guardrail and
-  Converse foundation model) whose status is shown in its own panel, exactly as measured.</p>
+  Converse foundation model) whose status is shown in its own panel, exactly as measured. A third panel covers the
+  <b>AWS Pack</b>: local implementations in the shape of <b>OpenSearch</b>, <b>Lambda</b> and <b>SageMaker</b> —
+  real, measured behaviour, explicitly <i>not</i> AWS deployments.</p>
 </header>
 <main>
   <section class="card full">
@@ -74,6 +76,19 @@
     model. Its status below is read from the committed <code>eval/results_bedrock.json</code> — if it says
     <b>not run</b>, the backend is wired and provisionable but has not been executed against AWS yet, and no live
     score exists. Wired is not verified.</p>
+  </section>
+  <section class="card full">
+    <h2>AWS Pack — OpenSearch · Lambda · SageMaker (local, in their shapes)</h2>
+    <div id="awspack"></div>
+    <p class="note"><b>Honest label:</b> the AWS Pack components are <b>local implementations in the shape of</b>
+    the AWS services — an OpenSearch-shaped hybrid retrieval layer (BM25 + kNN over the same TF-IDF vectors,
+    reciprocal-rank fusion, OpenSearch-style query/response bodies), Lambda-style handlers behind the API Gateway
+    proxy contract (synthetic events in, proxy responses out, no AWS SDK), and a SageMaker-shaped training-job
+    spec whose run executed <b>locally</b>. No OpenSearch cluster, Lambda deployment or SageMaker job exists, and
+    the live Bedrock backend above is still <b>not run</b>. Every number below is from the frozen
+    <code>eval_aws_pack</code> suite and the committed artefacts, exactly as measured — including the cases where
+    the hybrid does <i>not</i> win (a bare alarm-code query stays a hybrid miss at rank 1; the suite freezes that
+    as a documented limitation).</p>
   </section>
   <section class="card full">
     <h2>Honest scope</h2>
@@ -149,6 +164,43 @@ fetch('./snapshot.json').then(r => r.json()).then(snap => {
   bhtml += '<tr><td>To run it</td><td>Provide AWS credentials with Bedrock model access, then ' +
     '<code>python scripts/provision_bedrock.py</code></td></tr></table>';
   document.getElementById('bedrock').innerHTML = bhtml;
+
+  const ap = snap.aws_pack;
+  let ahtml = '<div class="score">' + ap.eval.passed + '/' + ap.eval.total + '</div>';
+  ahtml += '<p class="note" style="margin-top:0;">frozen <b>eval_aws_pack</b> suite — hybrid retrieval, ' +
+    'OpenSearch-shaped API, handler contract, training artefact, grounded pipeline on the new backend</p>';
+  ahtml += '<table>';
+  Object.entries(ap.eval.by_category).forEach(([k, v]) => {
+    ahtml += '<tr><td>' + k + '</td><td>' + v + '</td></tr>';
+  });
+  ahtml += '</table>';
+  ahtml += '<h2 style="margin-top:16px;">Retrieval comparison — frozen corpus questions (hit = expected doc + fact in top-k)</h2>';
+  ahtml += '<table><tr><th>Mode</th><th>hit@1</th><th>hit@5</th></tr>';
+  Object.entries(ap.comparison.retrieval).forEach(([k, v]) => {
+    ahtml += '<tr><td>' + k + '</td><td>' + v.hit_at_1_count + '</td><td>' + v.hit_at_5_count + '</td></tr>';
+  });
+  ahtml += '</table>';
+  ahtml += '<p class="note">Grounded pipeline on either backend: ' +
+    ap.comparison.pipelines.map(p => p.backend + ' — answered ' + p.answered + '/' + p.questions +
+      ', citations ' + p.citation_correct + '/' + p.questions + ', frozen 38-case set ' +
+      p.frozen_38_passed + '/' + p.frozen_38_total).join(' · ') + '.</p>';
+  ahtml += '<h2 style="margin-top:16px;">Lambda-style handlers (API Gateway proxy contract, run locally)</h2>';
+  ahtml += '<table>';
+  ap.config.lambda.routes.forEach(r => {
+    ahtml += '<tr><td>' + r.method + ' ' + r.path + '</td><td>' + r.handler + '</td></tr>';
+  });
+  ahtml += '</table>';
+  const tm = ap.training_metrics;
+  ahtml += '<h2 style="margin-top:16px;">SageMaker-shaped training (executed locally — not on SageMaker)</h2>';
+  ahtml += '<table>' +
+    '<tr><td>Training job (spec)</td><td>' + tm.spec.training_job_name + '</td></tr>' +
+    '<tr><td>Validation pseudo-queries</td><td>' + tm.validation.reranker.queries +
+      ' (held-out chunk split; pseudo-queries are corpus-generated)</td></tr>' +
+    '<tr><td>Reranker (locally trained)</td><td>hit@1 ' + tm.validation.reranker.hit_at_1 +
+      ' · MRR ' + tm.validation.reranker.mrr + '</td></tr>' +
+    '<tr><td>Hybrid RRF baseline</td><td>hit@1 ' + tm.validation.hybrid_rrf_baseline.hit_at_1 +
+      ' · MRR ' + tm.validation.hybrid_rrf_baseline.mrr + '</td></tr></table>';
+  document.getElementById('awspack').innerHTML = ahtml;
 
   const kb = snap.kb_status;
   document.getElementById('kb').innerHTML =

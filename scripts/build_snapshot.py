@@ -58,6 +58,20 @@ def main() -> None:
         }
     bedrock_config = json.loads((ROOT / "config" / "bedrock_config.json").read_text())
 
+    # AWS Pack: run its frozen eval, then read the committed artefacts
+    # (retrieval comparison + local training metrics + the SageMaker-shaped
+    # spec). The demo renders these exactly as recorded, including the
+    # honest labels — the pack is local implementations in AWS shapes.
+    subprocess.run([sys.executable, "-m", "eval.run_eval_aws_pack"], cwd=ROOT,
+                   check=True, capture_output=True, text=True)
+    aws_pack = {
+        "eval": json.loads((ROOT / "eval" / "results_aws_pack.json").read_text()),
+        "comparison": json.loads((ROOT / "eval" / "retrieval_comparison.json").read_text()),
+        "training_metrics": json.loads((ROOT / "aws_pack" / "training_metrics.json").read_text()),
+        "spec": json.loads((ROOT / "aws_pack" / "sagemaker_training_job.json").read_text()),
+        "config": json.loads((ROOT / "config" / "aws_pack_config.json").read_text()),
+    }
+
     snapshot = {
         "generated_by": "scripts/build_snapshot.py (real runs of the agent code)",
         "kb_status": kb.status(),
@@ -66,12 +80,14 @@ def main() -> None:
         "agent_config": agent.config,
         "eval": eval_results,
         "bedrock": {"config": bedrock_config, "results": bedrock_results},
+        "aws_pack": aws_pack,
         "sessions": sessions,
     }
     out = ROOT / "docs" / "snapshot.json"
     out.parent.mkdir(exist_ok=True)
     out.write_text(json.dumps(snapshot, indent=2))
-    print(f"wrote {out} with {len(sessions)} sessions; eval {eval_results['passed']}/{eval_results['total']}")
+    print(f"wrote {out} with {len(sessions)} sessions; eval {eval_results['passed']}/{eval_results['total']}; "
+          f"aws_pack eval {aws_pack['eval']['passed']}/{aws_pack['eval']['total']}")
 
 
 if __name__ == "__main__":

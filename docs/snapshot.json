@@ -552,6 +552,459 @@
       "cases": []
     }
   },
+  "aws_pack": {
+    "eval": {
+      "suite": "eval_aws_pack",
+      "version": 1,
+      "total": 31,
+      "passed": 31,
+      "by_category": {
+        "grounded_pipeline_opensearch": "6/6",
+        "handler_contract": "10/10",
+        "hybrid_retrieval": "7/7",
+        "opensearch_api": "4/4",
+        "training_artefact": "4/4"
+      },
+      "cases": [
+        {
+          "id": "r01",
+          "category": "hybrid_retrieval",
+          "passed": true,
+          "failures": []
+        },
+        {
+          "id": "r02",
+          "category": "hybrid_retrieval",
+          "passed": true,
+          "failures": []
+        },
+        {
+          "id": "r03",
+          "category": "hybrid_retrieval",
+          "passed": true,
+          "failures": []
+        },
+        {
+          "id": "r04",
+          "category": "hybrid_retrieval",
+          "passed": true,
+          "failures": []
+        },
+        {
+          "id": "r05",
+          "category": "hybrid_retrieval",
+          "passed": true,
+          "failures": []
+        },
+        {
+          "id": "r06",
+          "category": "hybrid_retrieval",
+          "passed": true,
+          "failures": []
+        },
+        {
+          "id": "r07",
+          "category": "hybrid_retrieval",
+          "passed": true,
+          "failures": []
+        },
+        {
+          "id": "a01",
+          "category": "opensearch_api",
+          "passed": true,
+          "failures": []
+        },
+        {
+          "id": "a02",
+          "category": "opensearch_api",
+          "passed": true,
+          "failures": []
+        },
+        {
+          "id": "a03",
+          "category": "opensearch_api",
+          "passed": true,
+          "failures": []
+        },
+        {
+          "id": "a04",
+          "category": "opensearch_api",
+          "passed": true,
+          "failures": []
+        },
+        {
+          "id": "c01",
+          "category": "handler_contract",
+          "passed": true,
+          "failures": []
+        },
+        {
+          "id": "c02",
+          "category": "handler_contract",
+          "passed": true,
+          "failures": []
+        },
+        {
+          "id": "c03",
+          "category": "handler_contract",
+          "passed": true,
+          "failures": []
+        },
+        {
+          "id": "c04",
+          "category": "handler_contract",
+          "passed": true,
+          "failures": []
+        },
+        {
+          "id": "c05",
+          "category": "handler_contract",
+          "passed": true,
+          "failures": []
+        },
+        {
+          "id": "c06",
+          "category": "handler_contract",
+          "passed": true,
+          "failures": []
+        },
+        {
+          "id": "c07",
+          "category": "handler_contract",
+          "passed": true,
+          "failures": []
+        },
+        {
+          "id": "c08",
+          "category": "handler_contract",
+          "passed": true,
+          "failures": []
+        },
+        {
+          "id": "c09",
+          "category": "handler_contract",
+          "passed": true,
+          "failures": []
+        },
+        {
+          "id": "c10",
+          "category": "handler_contract",
+          "passed": true,
+          "failures": []
+        },
+        {
+          "id": "t01",
+          "category": "training_artefact",
+          "passed": true,
+          "failures": []
+        },
+        {
+          "id": "t02",
+          "category": "training_artefact",
+          "passed": true,
+          "failures": []
+        },
+        {
+          "id": "t03",
+          "category": "training_artefact",
+          "passed": true,
+          "failures": []
+        },
+        {
+          "id": "t04",
+          "category": "training_artefact",
+          "passed": true,
+          "failures": []
+        },
+        {
+          "id": "p01",
+          "category": "grounded_pipeline_opensearch",
+          "passed": true,
+          "failures": []
+        },
+        {
+          "id": "p02",
+          "category": "grounded_pipeline_opensearch",
+          "passed": true,
+          "failures": []
+        },
+        {
+          "id": "p03",
+          "category": "grounded_pipeline_opensearch",
+          "passed": true,
+          "failures": []
+        },
+        {
+          "id": "p04",
+          "category": "grounded_pipeline_opensearch",
+          "passed": true,
+          "failures": []
+        },
+        {
+          "id": "p05",
+          "category": "grounded_pipeline_opensearch",
+          "passed": true,
+          "failures": []
+        },
+        {
+          "id": "p06",
+          "category": "grounded_pipeline_opensearch",
+          "passed": true,
+          "failures": []
+        }
+      ]
+    },
+    "comparison": {
+      "artefact": "eval/retrieval_comparison.json",
+      "generated_by": "scripts/compare_retrieval.py",
+      "hit_definition": "a top-k chunk from the expected document whose text contains the case's first must_contain string",
+      "note": "Local backends only: the KB hybrid and the OpenSearch-shaped stand-in. No OpenSearch cluster and no AWS service was contacted.",
+      "pipelines": [
+        {
+          "answered": 22,
+          "backend": "kb_existing",
+          "citation_correct": 22,
+          "frozen_38_passed": 38,
+          "frozen_38_total": 38,
+          "mean_groundedness": 1.0,
+          "questions": 22
+        },
+        {
+          "answered": 22,
+          "backend": "opensearch_shaped",
+          "citation_correct": 22,
+          "frozen_38_passed": 38,
+          "frozen_38_total": 38,
+          "mean_groundedness": 1.0,
+          "questions": 22
+        }
+      ],
+      "questions": "the 21 eval/cases.json cases with a cite_doc expectation",
+      "retrieval": {
+        "kb_existing_hybrid": {
+          "hit_at_1": 0.9091,
+          "hit_at_1_count": "20/22",
+          "hit_at_5": 1.0,
+          "hit_at_5_count": "22/22",
+          "questions": 22
+        },
+        "opensearch_bm25_only": {
+          "hit_at_1": 0.8636,
+          "hit_at_1_count": "19/22",
+          "hit_at_5": 1.0,
+          "hit_at_5_count": "22/22",
+          "questions": 22
+        },
+        "opensearch_hybrid": {
+          "hit_at_1": 0.9091,
+          "hit_at_1_count": "20/22",
+          "hit_at_5": 1.0,
+          "hit_at_5_count": "22/22",
+          "questions": 22
+        },
+        "opensearch_knn_only": {
+          "hit_at_1": 0.9091,
+          "hit_at_1_count": "20/22",
+          "hit_at_5": 1.0,
+          "hit_at_5_count": "22/22",
+          "questions": 22
+        }
+      }
+    },
+    "training_metrics": {
+      "artefact": "aws_pack/training_metrics.json",
+      "dataset": {
+        "chunks": 40,
+        "note": "Pseudo-queries are generated from the corpus itself; the metrics measure this local pipeline only and say nothing about real user queries.",
+        "queries_total": 80,
+        "query_generation": "per chunk: document title + section heading, and the chunk's most distinctive sentence (highest mean BM25 idf); the source chunk is the relevance label",
+        "split_rule": "sha256(chunk_id) bucket < 0.70 -> train, else validation",
+        "train_queries": 56,
+        "validation_queries": 24
+      },
+      "execution": "local run following aws_pack/sagemaker_training_job.json \u2014 NOT a SageMaker run",
+      "features": [
+        "bm25_norm",
+        "knn_cosine",
+        "section_overlap",
+        "title_overlap",
+        "exact_phrase",
+        "chunk_length"
+      ],
+      "generated_by": "scripts/run_training_local.py (app/reranker_training.py)",
+      "honest_label": "Trained and evaluated locally in-process. Not trained on SageMaker, not deployed to an endpoint, and the corpus is synthetic. The SageMaker-shaped spec declares the job; this artefact records what the local run measured.",
+      "hyperparameters": {
+        "epochs": 300,
+        "l2": 0.0001,
+        "learning_rate": 0.5,
+        "seed": 42
+      },
+      "spec": {
+        "endpoint_config_name": "bedrock-ops-reranker-local-endpoint-config",
+        "path": "aws_pack/sagemaker_training_job.json",
+        "sha256": "4a50da70609c8da7219659e088bc93aadb9668fad82e7f4b1a80f3a823c6672a",
+        "training_job_name": "bedrock-ops-reranker-local-001"
+      },
+      "validation": {
+        "hybrid_rrf_baseline": {
+          "hit_at_1": 0.6667,
+          "mrr": 0.76,
+          "queries": 24
+        },
+        "reranker": {
+          "hit_at_1": 0.7917,
+          "mrr": 0.8889,
+          "queries": 24
+        }
+      },
+      "weights": {
+        "bias": -3.883892,
+        "bm25_norm": 1.282422,
+        "chunk_length": -0.417864,
+        "exact_phrase": 1.477233,
+        "knn_cosine": 1.341829,
+        "section_overlap": 0.683934,
+        "title_overlap": 1.046866
+      }
+    },
+    "spec": {
+      "CreateEndpointConfig": {
+        "EndpointConfigName": "bedrock-ops-reranker-local-endpoint-config",
+        "ProductionVariants": [
+          {
+            "InitialInstanceCount": 1,
+            "InitialVariantWeight": 1,
+            "InstanceType": "local.cpu",
+            "ModelName": "bedrock-ops-reranker-local-model",
+            "VariantName": "local"
+          }
+        ],
+        "note": "Declared for shape only. No endpoint was created; the 'endpoint' is the in-process reranker in app/reranker_training.py loaded from the committed weights."
+      },
+      "CreateTrainingJob": {
+        "AlgorithmSpecification": {
+          "MetricsDefinitions": [
+            {
+              "Name": "validation:hit_at_1",
+              "Regex": "hit_at_1=(.*?);"
+            },
+            {
+              "Name": "validation:mrr",
+              "Regex": "mrr=(.*?);"
+            }
+          ],
+          "TrainingImage": "local/bedrock-ops-reranker:py312",
+          "TrainingInputMode": "File",
+          "note": "TrainingImage names a LOCAL stand-in: the training entry point is app/reranker_training.py in this repo, not a container in ECR."
+        },
+        "EnableManagedSpotTraining": false,
+        "HyperParameters": {
+          "epochs": "300",
+          "feature_set": "bm25_norm,knn_cosine,section_overlap,title_overlap,exact_phrase,chunk_length",
+          "l2": "0.0001",
+          "learning_rate": "0.5",
+          "model": "logistic_regression_reranker",
+          "seed": "42",
+          "split_rule": "sha256(chunk_id) bucket < 0.70 -> train, else validation"
+        },
+        "InputDataConfig": [
+          {
+            "ChannelName": "train",
+            "DataSource": {
+              "S3DataSource": {
+                "S3DataType": "S3Prefix",
+                "S3Uri": "local://aws_pack/data/train",
+                "note": "S3Uri is a local pseudo-URI: the channel data is generated in-repo from the synthetic corpus (pseudo-queries per chunk), not read from S3."
+              }
+            }
+          },
+          {
+            "ChannelName": "validation",
+            "DataSource": {
+              "S3DataSource": {
+                "S3DataType": "S3Prefix",
+                "S3Uri": "local://aws_pack/data/validation",
+                "note": "Same local generation, disjoint chunk split (see HyperParameters.split_rule)."
+              }
+            }
+          }
+        ],
+        "OutputDataConfig": {
+          "S3OutputPath": "local://aws_pack/model/",
+          "note": "The 'model artefact' is the weights record inside aws_pack/training_metrics.json, not a tarball in S3."
+        },
+        "ResourceConfig": {
+          "InstanceCount": 1,
+          "InstanceType": "local.cpu",
+          "VolumeSizeInGB": 1
+        },
+        "RoleArn": "local://no-aws-role-not-executed",
+        "StoppingCondition": {
+          "MaxRuntimeInSeconds": 600
+        },
+        "TrainingJobName": "bedrock-ops-reranker-local-001"
+      },
+      "_execution": {
+        "engine": "scripts/run_training_local.py \u2014 a local, in-process training run that follows this spec field by field (same channels, same hyperparameters, same train/validation split rule)",
+        "executed_on_sagemaker": false,
+        "honest_label": "This spec declares the SHAPE of a SageMaker training job and endpoint config. It was never submitted to Amazon SageMaker: no AWS account, no SageMaker API call, no cloud instance. The metrics in aws_pack/training_metrics.json were measured by the local run.",
+        "instance_type_note": "ResourceConfig.InstanceType is 'local.cpu', a deliberate non-AWS value: a real SageMaker submission would name a real instance type (e.g. ml.m5.large). The local value makes an accidental 'it ran on SageMaker' reading impossible.",
+        "role_note": "RoleArn is a local placeholder, not an IAM role. A real submission requires a SageMaker execution role."
+      }
+    },
+    "config": {
+      "description": "AWS Pack: local implementations in the SHAPE of the AWS AI/ML services named in the Hitachi Digital Services AI Engineer JD (OpenSearch, Lambda, SageMaker), alongside the existing Bedrock wiring. Nothing in this pack runs on AWS: there is no OpenSearch cluster, no Lambda deployment, and no SageMaker job. Each component mirrors the service's request/response or job-spec shape and executes locally against the same synthetic corpus, so the behaviour is real and measurable while the deployment claim is explicitly not made.",
+      "lambda": {
+        "note": "Handlers are written against the Lambda + API Gateway proxy-integration contract (proxy event in, proxy response out) and run in-process locally. They import no AWS SDK and make no AWS calls.",
+        "routes": [
+          {
+            "handler": "ask_handler",
+            "method": "POST",
+            "path": "/ask"
+          },
+          {
+            "handler": "guardrail_check_handler",
+            "method": "POST",
+            "path": "/guardrail/check"
+          },
+          {
+            "handler": "eval_status_handler",
+            "method": "GET",
+            "path": "/eval/status"
+          },
+          {
+            "handler": "kb_status_handler",
+            "method": "GET",
+            "path": "/kb"
+          }
+        ],
+        "runtime": "python3.12"
+      },
+      "opensearch": {
+        "bm25": {
+          "b": 0.75,
+          "k1": 1.2
+        },
+        "fusion": {
+          "method": "reciprocal_rank_fusion",
+          "note": "Hybrid = a BM25 'match' clause plus a 'knn' clause over the KB's TF-IDF vectors (the local embedding stand-in), fused by reciprocal rank fusion, in the shape of an OpenSearch hybrid query. RRF scores are rank-based, so the adapter's returned 'score' blends the fused rank strength with the chunk's absolute vector cosine to stay on the [0, 1] scale the agent's relevance gate expects.",
+          "rank_constant": 60
+        },
+        "index_name": "network-ops-chunks",
+        "note": "Declared in the shape of an OpenSearch index settings body. The 'index' is an in-process structure over the KB's chunks; no cluster exists.",
+        "settings": {
+          "index.knn": true,
+          "number_of_replicas": 0,
+          "number_of_shards": 1
+        }
+      },
+      "sagemaker": {
+        "metrics_path": "aws_pack/training_metrics.json",
+        "note": "The spec declares a training job and endpoint config in SageMaker's shape. It was NOT submitted to SageMaker: scripts/run_training_local.py executed the same job locally and recorded the measured metrics in the metrics artefact.",
+        "spec_path": "aws_pack/sagemaker_training_job.json"
+      }
+    }
+  },
   "sessions": [
     {
       "question": "How long does a battery carry a cell site during a power outage?",
